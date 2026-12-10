@@ -546,7 +546,8 @@
       <i data-lucide="eye" class="w-4 h-4"></i>
     </button>
   </div>
-</div>
+
+  <p id="rsvp-passcode-error" class="hidden mt-1.5 text-xs text-rose-400" role="alert"></p></div>
 
           <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-gold-500 to-gold-400 py-4 text-sm sm:text-base font-semibold text-obsidian hover:brightness-110 transition shadow-xl flex items-center justify-center gap-2">
             <span>Send RSVP</span>
@@ -1268,86 +1269,124 @@
   inp.type = inp.type === 'password' ? 'text' : 'password';
 });
 
-      rsvpForm.addEventListener('submit', (e) => {
+      rsvpForm.addEventListener('submit', async (e) => {
         e.preventDefault();
         const name = document.getElementById('rsvp-name').value.trim();
-const contact = document.getElementById('rsvp-contact').value.trim();
-const enteredPasscode = document.getElementById('rsvp-passcode').value.trim();
-
-if (!name || !contact || !enteredPasscode) return;
-
-const entry = {
-  passcode: enteredPasscode,
-  name,
-  contact,
-  attending: currentAttendance,
-  guests: currentAttendance ? currentGuestCount : 0,
-  dietary: currentAttendance ? document.getElementById('rsvp-dietary').value : 'N/A',
-  song: currentAttendance ? document.getElementById('rsvp-song').value.trim() : '',
-  note: document.getElementById('rsvp-note').value.trim()
-};
-
-        rsvps.push(entry);
-        saveState();
-        renderCommunityPulse();
-
-        document.getElementById('confirm-title').textContent = entry.attending ? "You're on the list!" : "We'll miss you!";
-        document.getElementById('confirm-subtitle').textContent = entry.attending
-          ? `Thanks, ${entry.name}! ${appConfig.host1} & ${appConfig.host2} can't wait to ring in 2027 with you.`
-          : `Thanks for letting us know, ${entry.name}. Wishing you a wonderful New Year 2027!`;
-
-        const summaryEl = document.getElementById('confirm-summary');
-        summaryEl.innerHTML = `
-          <div class="flex justify-between"><span class="text-stone-400">Status</span><span class="font-semibold text-gold-300">${entry.attending ? 'Attending' : 'Unable to attend'}</span></div>
-          ${entry.attending ? `<div class="flex justify-between"><span class="text-stone-400">Party Size</span><span class="text-white">${entry.guests} guest${entry.guests > 1 ? 's' : ''}</span></div>` : ''}
-          ${entry.attending ? `<div class="flex justify-between"><span class="text-stone-400">Dietary</span><span class="text-white">${escapeHtml(entry.dietary)}</span></div>` : ''}
-          ${entry.song ? `<div class="flex justify-between gap-4"><span class="text-stone-400 shrink-0">Song Request</span><span class="text-white text-right">${escapeHtml(entry.song)}</span></div>` : ''}
-          ${entry.note ? `<div class="pt-2 border-t border-white/10 text-stone-300 italic">"${escapeHtml(entry.note)}"</div>` : ''}
-        `;
-
-        const deliveryWrap = document.getElementById('confirm-delivery-wrap');
-        const deliveryLink = document.getElementById('confirm-delivery-link');
-        const deliveryLabel = document.getElementById('confirm-delivery-label');
-        deliveryWrap.classList.add('hidden');
-
-        const rsvpSummaryText = [
-          `NYE 2027 RSVP from ${entry.name}`,
-          `Status: ${entry.attending ? 'Attending' : 'Unable to attend'}`,
-          entry.attending ? `Party Size: ${entry.guests}` : null,
-          entry.attending ? `Dietary: ${entry.dietary}` : null,
-          entry.song ? `Song Request: ${entry.song}` : null,
-          entry.note ? `Note: ${entry.note}` : null,
-          `Contact: ${entry.contact}`
-        ].filter(Boolean).join('\n');
-
-        if (appConfig.rsvpMethod === 'whatsapp' && appConfig.whatsappNumber) {
-          const waUrl = `https://wa.me/${appConfig.whatsappNumber}?text=${encodeURIComponent(rsvpSummaryText)}`;
-          deliveryLink.href = waUrl;
-          deliveryLabel.textContent = 'Send RSVP via WhatsApp';
-          deliveryWrap.classList.remove('hidden');
-        } else if (appConfig.rsvpMethod === 'email' && appConfig.hostEmail) {
-          const mailUrl = `mailto:${encodeURIComponent(appConfig.hostEmail)}?subject=${encodeURIComponent('NYE 2027 RSVP - ' + entry.name)}&body=${encodeURIComponent(rsvpSummaryText)}`;
-          deliveryLink.href = mailUrl;
-          deliveryLabel.textContent = 'Send RSVP via Email';
-          deliveryWrap.classList.remove('hidden');
-        } else if (appConfig.rsvpMethod === 'sheet' && appConfig.sheetWebhookUrl && appConfig.sheetWebhookUrl.startsWith('https://')) {
-          try {
-            fetch(appConfig.sheetWebhookUrl, {
-              method: 'POST',
-              mode: 'no-cors',
-              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-              body: JSON.stringify(entry)
-            }).catch(() => {});
-            showToast('RSVP sent to Google Sheet!');
-          } catch (err) {
-            showToast('RSVP saved locally');
-          }
+        const contact = document.getElementById('rsvp-contact').value.trim();
+        const passcodeInput = document.getElementById('rsvp-passcode');
+        const enteredPasscode = passcodeInput.value.trim();
+        const passcodeError = document.getElementById('rsvp-passcode-error');
+        if (passcodeError) {
+          passcodeError.textContent = '';
+          passcodeError.classList.add('hidden');
         }
 
-        rsvpForm.classList.add('hidden');
-        rsvpConfirm.classList.remove('hidden');
-        if (entry.attending) fireConfetti();
-        if (appConfig.rsvpMethod !== 'sheet') showToast('RSVP recorded!');
+        if (!name || !contact || !enteredPasscode) return;
+
+        const entry = {
+          passcode: enteredPasscode,
+          name,
+          contact,
+          attending: currentAttendance,
+          guests: currentAttendance ? currentGuestCount : 0,
+          dietary: currentAttendance ? document.getElementById('rsvp-dietary').value : 'N/A',
+          song: currentAttendance ? document.getElementById('rsvp-song').value.trim() : '',
+          note: document.getElementById('rsvp-note').value.trim()
+        };
+
+        const showWrongPasscode = () => {
+          if (passcodeError) {
+            passcodeError.textContent = 'Wrong passcode. Please try again.';
+            passcodeError.classList.remove('hidden');
+          }
+          showToast('Wrong passcode. Please try again.');
+          passcodeInput.focus();
+          passcodeInput.select();
+        };
+
+        const finishSuccess = () => {
+          rsvps.push(entry);
+          saveState();
+          renderCommunityPulse();
+
+          document.getElementById('confirm-title').textContent = entry.attending ? "You're on the list!" : "We'll miss you!";
+          document.getElementById('confirm-subtitle').textContent = entry.attending
+            ? `Thanks, ${entry.name}! ${appConfig.host1} & ${appConfig.host2} can't wait to ring in 2027 with you.`
+            : `Thanks for letting us know, ${entry.name}. Wishing you a wonderful New Year 2027!`;
+
+          const summaryEl = document.getElementById('confirm-summary');
+          summaryEl.innerHTML = `
+            <div class="flex justify-between"><span class="text-stone-400">Status</span><span class="font-semibold text-gold-300">${entry.attending ? 'Attending' : 'Unable to attend'}</span></div>
+            ${entry.attending ? `<div class="flex justify-between"><span class="text-stone-400">Party Size</span><span class="text-white">${entry.guests} guest${entry.guests > 1 ? 's' : ''}</span></div>` : ''}
+            ${entry.attending ? `<div class="flex justify-between"><span class="text-stone-400">Dietary</span><span class="text-white">${escapeHtml(entry.dietary)}</span></div>` : ''}
+            ${entry.song ? `<div class="flex justify-between gap-4"><span class="text-stone-400 shrink-0">Song Request</span><span class="text-white text-right">${escapeHtml(entry.song)}</span></div>` : ''}
+            ${entry.note ? `<div class="pt-2 border-t border-white/10 text-stone-300 italic">"${escapeHtml(entry.note)}"</div>` : ''}
+          `;
+
+          const deliveryWrap = document.getElementById('confirm-delivery-wrap');
+          const deliveryLink = document.getElementById('confirm-delivery-link');
+          const deliveryLabel = document.getElementById('confirm-delivery-label');
+          deliveryWrap.classList.add('hidden');
+
+          const rsvpSummaryText = [
+            `NYE 2027 RSVP from ${entry.name}`,
+            `Status: ${entry.attending ? 'Attending' : 'Unable to attend'}`,
+            entry.attending ? `Party Size: ${entry.guests}` : null,
+            entry.attending ? `Dietary: ${entry.dietary}` : null,
+            entry.song ? `Song Request: ${entry.song}` : null,
+            entry.note ? `Note: ${entry.note}` : null,
+            `Contact: ${entry.contact}`
+          ].filter(Boolean).join('\n');
+
+          if (appConfig.rsvpMethod === 'whatsapp' && appConfig.whatsappNumber) {
+            const waUrl = `https://wa.me/${appConfig.whatsappNumber}?text=${encodeURIComponent(rsvpSummaryText)}`;
+            deliveryLink.href = waUrl;
+            deliveryLabel.textContent = 'Send RSVP via WhatsApp';
+            deliveryWrap.classList.remove('hidden');
+          } else if (appConfig.rsvpMethod === 'email' && appConfig.hostEmail) {
+            const mailUrl = `mailto:${encodeURIComponent(appConfig.hostEmail)}?subject=${encodeURIComponent('NYE 2027 RSVP - ' + entry.name)}&body=${encodeURIComponent(rsvpSummaryText)}`;
+            deliveryLink.href = mailUrl;
+            deliveryLabel.textContent = 'Send RSVP via Email';
+            deliveryWrap.classList.remove('hidden');
+          }
+
+          rsvpForm.classList.add('hidden');
+          rsvpConfirm.classList.remove('hidden');
+          if (entry.attending) fireConfetti();
+        };
+
+        if (appConfig.rsvpMethod === 'sheet' && appConfig.sheetWebhookUrl && appConfig.sheetWebhookUrl.startsWith('https://')) {
+          const submitBtn = rsvpForm.querySelector('button[type="submit"]');
+          if (submitBtn) submitBtn.disabled = true;
+          try {
+            // Wrong passcode returns HTTP 401 with an empty body. Some hosts also
+            // hide that status behind CORS, which surfaces as a failed fetch.
+            const res = await fetch(appConfig.sheetWebhookUrl, {
+              method: 'POST',
+              headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+              body: JSON.stringify(entry)
+            }).catch(() => null);
+
+            if (!res || res.status === 401 || res.status === 403) {
+              showWrongPasscode();
+              return;
+            }
+            if (!res.ok) {
+              showToast('Could not submit RSVP. Please try again.');
+              return;
+            }
+            finishSuccess();
+            showToast('RSVP sent to Google Sheet!');
+          } catch (err) {
+            showWrongPasscode();
+          } finally {
+            if (submitBtn) submitBtn.disabled = false;
+          }
+          return;
+        }
+
+        finishSuccess();
+        showToast('RSVP recorded!');
       });
 
       document.getElementById('edit-rsvp-btn').addEventListener('click', () => {
