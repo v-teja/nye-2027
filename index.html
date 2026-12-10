@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en" class="scroll-smooth overflow-x-hidden">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -196,13 +196,19 @@
           </div>
         </div>
 
-        <div class="flex items-center justify-end gap-3 pt-2">
-          <button type="button" id="reset-customize-btn" class="px-4 py-2.5 rounded-xl text-xs font-medium text-stone-300 hover:text-white hover:bg-white/10 transition">
-            Reset Defaults
+        <div class="flex flex-wrap items-center justify-between gap-2 pt-2">
+          <button type="button" id="download-published-btn" class="px-3.5 py-2.5 rounded-xl border border-lagoon-400/40 bg-lagoon-500/15 text-xs font-medium text-lagoon-300 hover:bg-lagoon-500/25 transition inline-flex items-center gap-1.5">
+            <i data-lucide="file-down" class="w-3.5 h-3.5"></i>
+            <span>Download Published HTML</span>
           </button>
-          <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian text-sm font-semibold hover:brightness-110 transition shadow-lg">
-            Save Changes
-          </button>
+          <div class="flex items-center gap-2">
+            <button type="button" id="reset-customize-btn" class="px-3.5 py-2.5 rounded-xl text-xs font-medium text-stone-300 hover:text-white hover:bg-white/10 transition">
+              Reset
+            </button>
+            <button type="submit" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-obsidian text-sm font-semibold hover:brightness-110 transition shadow-lg">
+              Save
+            </button>
+          </div>
         </div>
       </form>
     </div>
@@ -224,11 +230,11 @@
       </nav>
 
       <div class="flex items-center gap-2.5">
-        <button id="open-host-view-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-stone-200 hover:border-gold-400/50 hover:text-gold-300 transition">
+        <button id="open-host-view-btn" type="button" class="hidden items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-stone-200 hover:border-gold-400/50 hover:text-gold-300 transition">
           <i data-lucide="users" class="w-3.5 h-3.5"></i>
           <span>Host View</span>
         </button>
-        <button id="open-customize-btn" type="button" class="inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-stone-200 hover:border-gold-400/50 hover:text-gold-300 transition">
+        <button id="open-customize-btn" type="button" class="hidden items-center gap-1.5 rounded-full border border-white/15 bg-white/5 px-3.5 py-1.5 text-xs font-medium text-stone-200 hover:border-gold-400/50 hover:text-gold-300 transition">
           <i data-lucide="sliders-horizontal" class="w-3.5 h-3.5"></i>
           <span>Customize</span>
         </button>
@@ -334,7 +340,7 @@
     </div>
 
     <!-- Host Profiles + Photo Gallery -->
-    <div id="host-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
+    <div id="host-gallery-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-5 space-y-5">
       <!-- Default Host Cards / Upload Slots rendered by JS -->
     </div>
   </section>
@@ -365,7 +371,7 @@
               <i data-lucide="map-pin" class="w-4 h-4"></i>
               <span>Venue &amp; Directions</span>
             </span>
-            <button id="edit-venue-btn" type="button" class="text-xs text-stone-400 hover:text-gold-300 inline-flex items-center gap-1 transition">
+            <button id="edit-venue-btn" type="button" class="hidden text-xs text-stone-400 hover:text-gold-300 items-center items-center gap-1 transition">
               <i data-lucide="pencil" class="w-3.5 h-3.5"></i>
               <span>Edit Venue</span>
             </button>
@@ -384,7 +390,7 @@
                 <i data-lucide="car" class="w-4 h-4"></i>
                 <span>Arrival &amp; Parking</span>
               </div>
-              <p class="text-sm text-stone-300">Valet parking available at the main gate. Rideshare drop-off right at the lobby.</p>
+              <p class="text-sm text-stone-300">No valet parking. Parking is available outside the building, with rideshare drop-off at the entrance.</p>
             </div>
             <div class="rounded-2xl bg-obsidian/60 border border-white/10 p-4">
               <div class="flex items-center gap-2 text-xs font-semibold uppercase tracking-wider text-gold-400 mb-1">
@@ -485,11 +491,11 @@
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div>
               <label for="rsvp-name" class="block text-xs font-medium text-stone-300 mb-1.5">Full Name *</label>
-              <input id="rsvp-name" type="text" required placeholder="Your name" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400" />
+              <input id="rsvp-name" type="text" required placeholder="Your name" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-base sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400" />
             </div>
             <div>
               <label for="rsvp-contact" class="block text-xs font-medium text-stone-300 mb-1.5">Email or Phone *</label>
-              <input id="rsvp-contact" type="text" required placeholder="you@example.com or +91..." class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400" />
+              <input id="rsvp-contact" type="text" required placeholder="you@example.com or +91..." class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-base sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400" />
             </div>
           </div>
 
@@ -511,7 +517,7 @@
 
               <div>
                 <label for="rsvp-dietary" class="block text-xs font-medium text-stone-300 mb-1.5">Dietary Preferences</label>
-                <select id="rsvp-dietary" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-sm text-white focus:outline-none focus:border-gold-400">
+                <select id="rsvp-dietary" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-base sm:text-sm text-white focus:outline-none focus:border-gold-400">
                   <option value="No restrictions">No restrictions</option>
                   <option value="Vegetarian">Vegetarian</option>
                   <option value="Vegan">Vegan</option>
@@ -523,13 +529,13 @@
 
             <div>
               <label for="rsvp-song" class="block text-xs font-medium text-stone-300 mb-1.5">Song Request for the NYE Playlist</label>
-              <input id="rsvp-song" type="text" placeholder="e.g., Dua Lipa - Levitating or AP Dhillon - Brown Munde" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400" />
+              <input id="rsvp-song" type="text" placeholder="e.g., Dua Lipa - Levitating or AP Dhillon - Brown Munde" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-base sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400" />
             </div>
           </div>
 
           <div>
             <label for="rsvp-note" class="block text-xs font-medium text-stone-300 mb-1.5">Message for the Hosts (Optional)</label>
-            <textarea id="rsvp-note" rows="2" placeholder="Can't wait to celebrate with you both!" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400"></textarea>
+            <textarea id="rsvp-note" rows="2" placeholder="Can't wait to celebrate with you both!" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-base sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400"></textarea>
           </div>
 
           <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-gold-500 to-gold-400 py-4 text-sm sm:text-base font-semibold text-obsidian hover:brightness-110 transition shadow-xl flex items-center justify-center gap-2">
@@ -594,8 +600,8 @@
     const DEFAULT_CONFIG = {
       host1: 'Viswa',
       host2: 'Disha',
-      venueName: 'Our Home',
-      venueAddress: 'Flat No:702, Sukhii Sree Sumeru, Nagole',
+      venueName: 'Our Home,
+      venueAddress: 'Flat No: 702, Sukhii Sree Sumeru, Nagole',
       dressCode: 'Midnight Glam / Cocktail Attire (black, gold, or festive sparkle).',
       startTime: '8:00 PM Onwards',
       hostNote: "We're throwing one last unforgettable night to wrap up 2026 and toast to 2027 together. Our trip crew—Meghana & Bhargav—are already locked in! Bring your best energy and a song request for midnight.",
@@ -624,7 +630,7 @@
         time: '11:45 PM',
         title: 'Midnight Countdown',
         icon: 'sparkles',
-        summary: 'Champagne flutes poured, rooftop sparklers lit, and the big 10-second countdown.',
+        summary: 'Champagne flutes poured, music turned up, and the big 10-second countdown.',
         detail: 'Toast to 2027 with the city skyline lighting up all around.'
       },
       {
@@ -675,26 +681,8 @@
       }
     ];
 
-    const DEFAULT_RSVPS = [
-      {
-        name: 'Meghana',
-        contact: 'Confirmed VIP',
-        attending: true,
-        guests: 1,
-        dietary: 'No restrictions',
-        song: 'Kesariya / Party Mix',
-        note: "Wouldn't miss it for the world!"
-      },
-      {
-        name: 'Bhargav',
-        contact: 'Confirmed VIP',
-        attending: true,
-        guests: 1,
-        dietary: 'No restrictions',
-        song: 'Naatu Naatu / Midnight Drop',
-        note: 'Bringing the camera & the energy!'
-      }
-    ];
+    const VIPS = ['meghana', 'bhargav'];
+    const DEFAULT_RSVPS = [];
 
     let appConfig = { ...DEFAULT_CONFIG };
     let hostPhotos = [...DEFAULT_PHOTOS]; // { id, src, caption, tag }
@@ -773,13 +761,13 @@
 
       DEFAULT_PHOTOS.forEach((photo) => {
         const card = document.createElement('div');
-        card.className = 'glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col cursor-pointer group';
+        card.className = 'break-inside-avoid glass-card glass-card-hover rounded-2xl overflow-hidden flex flex-col cursor-pointer group';
         const tagBadge = photo.tag
-          ? `<span class="absolute top-3 left-3 rounded-full bg-obsidian/80 backdrop-blur-sm border border-gold-500/40 px-2.5 py-1 text-[11px] font-medium text-gold-300">${escapeHtml(photo.tag)}</span>`
+          ? `<span class="absolute top-3 left-3 z-10 rounded-full bg-obsidian/80 backdrop-blur-sm border border-gold-500/40 px-2.5 py-1 text-[11px] font-medium text-gold-300">${escapeHtml(photo.tag)}</span>`
           : '';
         card.innerHTML = `
-          <div class="relative aspect-[4/3] bg-obsidian overflow-hidden">
-            <img src="${photo.src}" alt="${escapeHtml(photo.caption)}" class="w-full h-full object-cover object-top group-hover:scale-105 transition duration-500" />
+          <div class="relative bg-obsidian overflow-hidden">
+            <img src="${photo.src}" alt="${escapeHtml(photo.caption)}" class="w-full h-auto block group-hover:scale-[1.03] transition duration-500" />
             ${tagBadge}
           </div>
           <div class="p-4">
@@ -838,12 +826,11 @@
     function renderCommunityPulse() {
       const badge = document.getElementById('rsvp-counter-badge');
       const list = document.getElementById('song-requests-list');
-      const attendingGuests = rsvps.filter((r) => r.attending).reduce((acc, r) => acc + r.guests, 0);
-      badge.textContent = `${rsvps.length} RSVP${rsvps.length === 1 ? '' : 's'} · ${attendingGuests} attending`;
+      badge.textContent = 'VIPs Confirmed: Meghana & Bhargav';
 
       const songs = rsvps.filter((r) => r.song && r.song.trim() !== '');
       if (songs.length === 0) {
-        list.innerHTML = '<span class="text-stone-400 italic">Be the first to add a song request when you RSVP above!</span>';
+        list.innerHTML = '<span class="text-stone-400 italic">Drop your favorite track when you RSVP above to add it to the midnight queue!</span>';
       } else {
         list.innerHTML = songs
           .map(
@@ -851,7 +838,7 @@
           <span class="inline-flex items-center gap-1.5 rounded-full bg-obsidian/80 border border-gold-500/30 px-3 py-1.5 text-stone-200">
             <i data-lucide="music-2" class="w-3 h-3 text-gold-400"></i>
             <span>${escapeHtml(r.song)}</span>
-            <span class="text-stone-500">· ${escapeHtml(r.name.split(' ')[0])}</span>
+            <span class="text-stone-400">· ${escapeHtml(r.name.split(' ')[0])}</span>
           </span>`
           )
           .join('');
@@ -972,22 +959,34 @@
     }
 
     // --- Host View Dashboard & CSV Export ---
+    function getGuestTier(name) {
+      const lower = String(name || '').toLowerCase();
+      if (VIPS.some((v) => lower.includes(v))) return 'VIP';
+      return 'Esteemed Guest';
+    }
+
     function renderHostView() {
       const stats = document.getElementById('host-view-stats');
       const list = document.getElementById('host-rsvp-list');
       const attending = rsvps.filter((r) => r.attending).reduce((s, r) => s + r.guests, 0);
-      stats.textContent = `${rsvps.length} RSVP${rsvps.length === 1 ? '' : 's'} · ${attending} total guests attending`;
+      stats.textContent = `Hosts: ${appConfig.host1} & ${appConfig.host2} · ${rsvps.length} RSVP${rsvps.length === 1 ? '' : 's'} (${attending} attending)`;
 
       if (rsvps.length === 0) {
-        list.innerHTML = '<p class="text-sm text-stone-400 py-8 text-center">No RSVPs yet.</p>';
+        list.innerHTML = '<p class="text-sm text-stone-400 py-8 text-center">No RSVPs submitted on this device yet. Live guest RSVPs go straight to your Google Sheet.</p>';
         return;
       }
 
-      list.innerHTML = rsvps.map((r) => `
+      list.innerHTML = rsvps.map((r) => {
+        const tier = getGuestTier(r.name);
+        const tierBadge = tier === 'VIP'
+          ? '<span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-coral-500/20 text-coral-400 border border-coral-400/30">VIP</span>'
+          : '<span class="text-[10px] font-semibold uppercase tracking-wider px-2 py-0.5 rounded-full bg-lagoon-500/15 text-lagoon-300 border border-lagoon-400/30">Esteemed Guest</span>';
+        return `
         <div class="rounded-xl bg-obsidian/70 border border-white/10 p-4 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
           <div>
-            <div class="flex items-center gap-2">
+            <div class="flex flex-wrap items-center gap-2">
               <span class="font-semibold text-white text-sm">${escapeHtml(r.name)}</span>
+              ${tierBadge}
               <span class="text-[11px] px-2 py-0.5 rounded-full ${r.attending ? 'bg-gold-500/20 text-gold-300 border border-gold-500/30' : 'bg-white/10 text-stone-400'}">
                 ${r.attending ? `Attending (${r.guests})` : 'Declined'}
               </span>
@@ -996,8 +995,8 @@
             ${r.song ? `<div class="text-xs text-gold-300/90 mt-1">Song: ${escapeHtml(r.song)}</div>` : ''}
             ${r.note ? `<div class="text-xs text-stone-300 italic mt-1">"${escapeHtml(r.note)}"</div>` : ''}
           </div>
-        </div>
-      `).join('');
+        </div>`;
+      }).join('');
     }
 
     function exportRsvpsCsv() {
@@ -1028,6 +1027,16 @@
 
     // --- Event Listeners ---
     document.addEventListener('DOMContentLoaded', () => {
+      const isHostMode = new URLSearchParams(window.location.search).get('host') === '1' || window.location.hash === '#host';
+      if (isHostMode) {
+        ['open-host-view-btn', 'open-customize-btn', 'edit-venue-btn'].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) {
+            el.classList.remove('hidden');
+            el.classList.add('inline-flex');
+          }
+        });
+      }
       loadSavedState();
       renderConfig();
       renderHostGallery();
@@ -1129,6 +1138,38 @@
         modal.classList.add('hidden');
         modal.classList.remove('flex');
         showToast('Invitation updated!');
+      });
+
+      document.getElementById('download-published-btn').addEventListener('click', () => {
+        // Save current form values into appConfig first
+        appConfig.host1 = document.getElementById('input-host1').value.trim() || DEFAULT_CONFIG.host1;
+        appConfig.host2 = document.getElementById('input-host2').value.trim() || DEFAULT_CONFIG.host2;
+        appConfig.venueName = document.getElementById('input-venue-name').value.trim() || DEFAULT_CONFIG.venueName;
+        appConfig.venueAddress = document.getElementById('input-venue-address').value.trim() || DEFAULT_CONFIG.venueAddress;
+        appConfig.dressCode = document.getElementById('input-dress-code').value.trim() || DEFAULT_CONFIG.dressCode;
+        appConfig.startTime = document.getElementById('input-start-time').value.trim() || DEFAULT_CONFIG.startTime;
+        appConfig.hostNote = document.getElementById('input-host-note').value.trim() || DEFAULT_CONFIG.hostNote;
+        appConfig.rsvpMethod = document.getElementById('input-rsvp-method').value;
+        appConfig.whatsappNumber = document.getElementById('input-whatsapp').value.replace(/[^\d]/g, '');
+        appConfig.sheetWebhookUrl = document.getElementById('input-sheet-url').value.trim();
+        appConfig.hostEmail = document.getElementById('input-host-email').value.trim();
+        saveState();
+        renderConfig();
+
+        // Serialize current document with DEFAULT_CONFIG replaced by baked appConfig
+        let outHtml = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+        const bakedJson = JSON.stringify(appConfig, null, 2);
+        outHtml = outHtml.replace(/const DEFAULT_CONFIG = \{[\s\S]*?\};/, 'const DEFAULT_CONFIG = ' + bakedJson + ';');
+        const blob = new Blob([outHtml], { type: 'text/html;charset=utf-8' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'index.html';
+        document.body.appendChild(a);
+        a.click();
+        document.body.removeChild(a);
+        URL.revokeObjectURL(url);
+        showToast('Downloaded index.html with your settings baked in!');
       });
 
       document.getElementById('reset-customize-btn').addEventListener('click', () => {
