@@ -538,6 +538,16 @@
             <textarea id="rsvp-note" rows="2" placeholder="Can't wait to celebrate with you both!" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 text-base sm:text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400"></textarea>
           </div>
 
+          <div>
+  <label for="rsvp-passcode" class="block text-xs font-medium text-stone-300 mb-1.5">Party Passcode *</label>
+  <div class="relative">
+    <input id="rsvp-passcode" type="password" required placeholder="Enter the invite passcode" class="w-full rounded-xl bg-obsidian/80 border border-white/15 px-4 py-3 pr-11 text-sm text-white placeholder-stone-500 focus:outline-none focus:border-gold-400" />
+    <button type="button" id="toggle-passcode-btn" class="absolute right-3 top-1/2 -translate-y-1/2 text-stone-400 hover:text-gold-300 transition" aria-label="Show or hide passcode">
+      <i data-lucide="eye" class="w-4 h-4"></i>
+    </button>
+  </div>
+</div>
+
           <button type="submit" class="w-full rounded-2xl bg-gradient-to-r from-gold-500 to-gold-400 py-4 text-sm sm:text-base font-semibold text-obsidian hover:brightness-110 transition shadow-xl flex items-center justify-center gap-2">
             <span>Send RSVP</span>
             <i data-lucide="send" class="w-4 h-4"></i>
@@ -607,7 +617,7 @@
       hostNote: "We're throwing one last unforgettable night to wrap up 2026 and toast to 2027 together. Our trip crew—Meghana & Bhargav—are already locked in! Bring your best energy and a song request for midnight.",
       rsvpMethod: 'sheet',
       whatsappNumber: '',
-      sheetWebhookUrl: 'https://script.google.com/macros/s/AKfycbzvp9nvZc00Ff5mXRalfPfiWafaYKLodN62JXzx9KSkB_Ywx8Q5DFbK-Ht2gchJrO8I/exec',
+      sheetWebhookUrl: 'https://script.google.com/macros/library/d/1BJc_MUa8YLYf4CMVpBV8oCkWZPlhzVM7lld4ew0PmRzHey5_ZVXB3qA0/1',
       hostEmail: ''
     };
 
@@ -1253,21 +1263,29 @@
       const rsvpForm = document.getElementById('rsvp-form');
       const rsvpConfirm = document.getElementById('rsvp-confirmation');
 
+      document.getElementById('toggle-passcode-btn').addEventListener('click', () => {
+  const inp = document.getElementById('rsvp-passcode');
+  inp.type = inp.type === 'password' ? 'text' : 'password';
+});
+
       rsvpForm.addEventListener('submit', (e) => {
         e.preventDefault();
         const name = document.getElementById('rsvp-name').value.trim();
-        const contact = document.getElementById('rsvp-contact').value.trim();
-        if (!name || !contact) return;
+const contact = document.getElementById('rsvp-contact').value.trim();
+const enteredPasscode = document.getElementById('rsvp-passcode').value.trim();
 
-        const entry = {
-          name,
-          contact,
-          attending: currentAttendance,
-          guests: currentAttendance ? currentGuestCount : 0,
-          dietary: currentAttendance ? document.getElementById('rsvp-dietary').value : 'N/A',
-          song: currentAttendance ? document.getElementById('rsvp-song').value.trim() : '',
-          note: document.getElementById('rsvp-note').value.trim()
-        };
+if (!name || !contact || !enteredPasscode) return;
+
+const entry = {
+  passcode: enteredPasscode,
+  name,
+  contact,
+  attending: currentAttendance,
+  guests: currentAttendance ? currentGuestCount : 0,
+  dietary: currentAttendance ? document.getElementById('rsvp-dietary').value : 'N/A',
+  song: currentAttendance ? document.getElementById('rsvp-song').value.trim() : '',
+  note: document.getElementById('rsvp-note').value.trim()
+};
 
         rsvps.push(entry);
         saveState();
